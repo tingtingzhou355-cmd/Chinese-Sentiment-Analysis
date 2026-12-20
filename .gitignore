@@ -1,0 +1,10 @@
+
+.venv/
+__pycache__/
+*.pyc
+
+data/
+
+models/bert-chinese-sentiment/checkpoint-1200/
+models/bert-chinese-sentiment/checkpoint-2400/
+models/
