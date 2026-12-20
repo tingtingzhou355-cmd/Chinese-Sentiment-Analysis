@@ -1,15 +1,3 @@
-
----
-title: Chinese Sentiment Analysis
-emoji: 😊
-colorFrom: blue
-colorTo: purple
-sdk: gradio
-sdk_version: 6.34.0
-app_file: app.py
-pinned: false
----
-
 # 中文情感分析系统
 
 ## 一、项目简介
@@ -25,7 +13,7 @@ pinned: false
 - Transformers
 - Hugging Face Datasets
 - Scikit-learn
-- Gradio
+- Streamlit
 
 ## 三、数据集
 
@@ -58,32 +46,26 @@ pinned: false
 | Recall | 93.26% |
 | F1-score | 94.42% |
 
-## 六、运行方法
+## 六、系统功能
 
-安装依赖：
+1. 输入中文文本。
+2. 使用微调后的 BERT 模型进行预测。
+3. 判断文本属于正面或负面情感。
+4. 显示正面和负面情感的预测概率。
+
+## 七、本地运行方法
+
+安装项目依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
 
-启动系统：
+启动 Streamlit 应用：
 
 ```bash
-python app.py
+streamlit run app.py
 ```
-
-浏览器访问：
-
-```text
-http://127.0.0.1:7860
-```
-
-## 七、系统功能
-
-1. 输入中文文本。
-2. 使用微调后的 BERT 模型进行预测。
-3. 判断文本属于正面或负面情感。
-4. 显示两种情感类别的预测概率。
 
 ## 八、项目结构
 
@@ -96,10 +78,20 @@ Chinese-Sentiment-Analysis/
 ├── results/
 │   ├── train_metrics.json
 │   ├── validation_metrics.json
-│   └── test_metrics.json
+│   ├── test_metrics.json
+│   └── training_log.json
 ├── train.py
 ├── evaluate.py
 ├── app.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
+
+## 九、在线部署
+
+项目计划使用 GitHub 和 Streamlit Community Cloud 进行在线部署。
+
+模型权重文件较大，将单独存储在 Hugging Face Hub，应用运行时加载模型。
+
+在线访问地址将在部署成功后补充。
